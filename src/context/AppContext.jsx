@@ -6,8 +6,10 @@
  * - currentUser en sessionStorage (no persiste al cerrar el navegador)
  * - Toast de aviso antes del cierre de sesión
  */
-import { createContext, useContext, useState, useEffect, useRef, useCallback } from "react";
+import { createContext, useContext, useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { loadState, saveState } from "../utils/storage.js";
+import { calculateReorderPoints } from "../utils/reorderPoint.js";
+import { today } from "../utils/format.js";
 import {
   INIT_PRODUCTS, INIT_PROVIDERS, INIT_CLIENTS, INIT_PURCHASES,
   INIT_USERS, INIT_SALES, INIT_GARANTIAS, INIT_COTIZACIONES, EMPRESA_DEFAULT
@@ -30,6 +32,7 @@ export function AppProvider({ children }) {
   const [garantias,    setGarantiasRaw]    = useState(() => loadState("garantias",    INIT_GARANTIAS));
   const [separados,    setSeparadosRaw]    = useState(() => loadState("separados",    []));
   const [cotizaciones, setCotizacionesRaw] = useState(() => loadState("cotizaciones", INIT_COTIZACIONES));
+  const [pqrsf,        setPqrsfRaw]        = useState(() => loadState("pqrsf", []));
   const [empresa,      setEmpresaRaw]      = useState(() => loadState("empresa",      EMPRESA_DEFAULT));
   const [integrations, setIntegrationsRaw] = useState(() => loadState("integrations", {
     whatsapp: { numero: "", activo: false },
@@ -108,6 +111,7 @@ export function AppProvider({ children }) {
   const setGarantias    = makePersist("garantias",    setGarantiasRaw);
   const setSeparados    = makePersist("separados",    setSeparadosRaw);
   const setCotizaciones = makePersist("cotizaciones", setCotizacionesRaw);
+  const setPqrsf        = makePersist("pqrsf",        setPqrsfRaw);
   const setEmpresa      = makePersist("empresa",      setEmpresaRaw);
   const setIntegrations = makePersist("integrations", setIntegrationsRaw);
 
@@ -139,17 +143,24 @@ export function AppProvider({ children }) {
     setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3800);
   };
 
+  const date = today();
+  const reorderPoints = useMemo(() => calculateReorderPoints({
+    products, sales, purchases, providers, date,
+  }), [products, sales, purchases, providers, date]);
+
   return (
     <AppContext.Provider value={{
       products,     setProducts,
       providers,    setProviders,
       clients,      setClients,
       purchases,    setPurchases,
+      reorderPoints,
       users,        setUsers,
       sales,        setSales,
       garantias,    setGarantias,
       separados,    setSeparados,
       cotizaciones, setCotizaciones,
+      pqrsf,        setPqrsf,
       integrations, setIntegrations,
       empresa,      setEmpresa,
       currentUser,  login, logout,

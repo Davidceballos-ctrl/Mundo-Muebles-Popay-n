@@ -3,10 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { useApp } from "../context/AppContext.jsx";
 import { uid, COLORS_LIST, COLOR_HEX, CATEGORIAS } from "../data/initialData.js";
 import Icon from "../components/Icons.jsx";
+import { SafetyStockField, SupplierField } from "../components/ReorderFields.jsx";
 
 export default function AddProductPage() {
   const nav = useNavigate();
-  const { products, setProducts, toast } = useApp();
+  const { products, providers, setProducts, toast } = useApp();
   const blank = () => ({ nombre:"", categoria:CATEGORIAS[0], activo:true, variantes:[{id:uid(),medida:"",precio:"",stock:"",colores:[],kardex:[]}] });
   const [f, setF] = useState(blank());
 
@@ -44,6 +45,7 @@ export default function AddProductPage() {
               </select>
             </div>
           </div>
+          <SupplierField providers={providers} value={f.proveedorId} onChange={proveedorId=>setF({...f,proveedorId})} />
           <div className="fdiv"/>
           <div className="fsub">Variantes del producto</div>
           <p style={{fontSize:".8rem",color:"var(--out)",marginBottom:14}}>Una fila por cada medida, densidad o tipo diferente.</p>
@@ -56,6 +58,7 @@ export default function AddProductPage() {
                 <button className="btn btn-ghost-danger btn-sm btn-icon" style={{marginTop:20}} onClick={()=>remV(i)} disabled={f.variantes.length===1}><Icon n="trash"/></button>
               </div>
               <div className="vr-foot">
+                <SafetyStockField value={v.stockSeguridad} onChange={value=>upV(i,"stockSeguridad",value)} />
                 <div style={{fontSize:".73rem",color:"var(--out)",marginBottom:7}}>Colores (opcional):</div>
                 <div className="color-opts">
                   {COLORS_LIST.map(c=>(
