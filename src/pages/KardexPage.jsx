@@ -8,7 +8,7 @@ import Icon from "../components/Icons.jsx";
 export default function KardexPage() {
   const { pid, vid } = useParams();
   const nav = useNavigate();
-  const { products, setProducts } = useApp();
+  const { products, setProducts, toast } = useApp();
   const [entry, setEntry] = useState({ tipo: "Entrada", cantidad: "", obs: "" });
 
   const prod = products.find(p => p.id === pid);
@@ -17,12 +17,14 @@ export default function KardexPage() {
   if (!prod || !vari) return <div className="empty"><p>Producto no encontrado</p></div>;
 
   const add = () => {
-    if (!entry.cantidad) return;
-    const delta    = entry.tipo === "Entrada" ? Number(entry.cantidad) : -Number(entry.cantidad);
+    const quantity = Number(entry.cantidad);
+    if (!Number.isInteger(quantity) || quantity < 1) { toast("Ingresa una cantidad entera mayor a cero", false); return; }
+    if (entry.tipo !== "Entrada" && quantity > vari.stock) { toast("La cantidad supera el stock disponible", false); return; }
+    const delta    = entry.tipo === "Entrada" ? quantity : -quantity;
     const newStock = Math.max(0, vari.stock + delta);
     const newKardex = [...(vari.kardex || []), {
       id: uid(), fecha: today(), tipo: entry.tipo,
-      cantidad: Number(entry.cantidad), obs: entry.obs, stockResult: newStock
+      cantidad: quantity, obs: entry.obs, stockResult: newStock
     }];
     setProducts(products.map(p => p.id === pid ? {
       ...p,

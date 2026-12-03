@@ -11,7 +11,7 @@ import Confirm from "../components/Confirm.jsx";
 const PG_SIZE = 20;
 
 export default function InventoryPage({ mode = "all" }) {
-  const { products, setProducts, toast, currentUser } = useApp();
+  const { products, providers, setProducts, toast, currentUser } = useApp();
   const { isAdmin } = usePermissions(currentUser);
   const nav = useNavigate();
   const [search, setSearch] = useState("");
@@ -140,7 +140,7 @@ export default function InventoryPage({ mode = "all" }) {
         )}
       </div>
 
-      {editP && <EditProductModal product={editP} onClose={() => setEditP(null)} onSave={handleSave} />}
+      {editP && <EditProductModal product={editP} providers={providers} onClose={() => setEditP(null)} onSave={handleSave} />}
       <Confirm open={!!delP} msg="¿Eliminar este producto? Esta acción no se puede deshacer."
         onOk={() => handleDel(delP)} onCancel={() => setDelP(null)} />
     </div>

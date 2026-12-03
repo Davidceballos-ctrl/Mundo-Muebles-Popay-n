@@ -11,7 +11,14 @@ export default function ProvidersPage() {
       items={providers}
       setItems={setProviders}
       emptyForm={() => ({ nombre:"", nit:"", ciudad:"", telefono:"", email:"", activo:true })}
-      validateForm={f => !f.nombre.trim() ? "El nombre es requerido" : null}
+      validateForm={f => {
+        if (!f.nombre.trim()) return "El nombre es requerido";
+        if (f.plazoEntregaDias != null && f.plazoEntregaDias !== "" &&
+            (!Number.isInteger(Number(f.plazoEntregaDias)) || Number(f.plazoEntregaDias) < 0)) {
+          return "Ingresa un plazo de entrega en días enteros (0 o más)";
+        }
+        return null;
+      }}
       buildForm={(f, s) => (
         <div className="f2">
           <div className="fg" style={{gridColumn:"1/-1"}}><label>Nombre *</label><input className="inp" value={f.nombre} onChange={e=>s({...f,nombre:e.target.value})} /></div>
@@ -19,6 +26,10 @@ export default function ProvidersPage() {
           <div className="fg"><label>Ciudad</label><input className="inp" value={f.ciudad} onChange={e=>s({...f,ciudad:e.target.value})} /></div>
           <div className="fg"><label>Teléfono</label><input className="inp" value={f.telefono} onChange={e=>s({...f,telefono:e.target.value})} /></div>
           <div className="fg"><label>Email</label><input className="inp" type="email" value={f.email} onChange={e=>s({...f,email:e.target.value})} /></div>
+          <label className="fg"><span className="flabel">Plazo de entrega (días)</span>
+            <input className="inp" type="number" min="0" step="1" value={f.plazoEntregaDias ?? ""}
+              onChange={e=>s({...f,plazoEntregaDias:e.target.value})} />
+          </label>
           <div className="fg">
             <label className="tog">
               <input type="checkbox" checked={f.activo} onChange={e=>s({...f,activo:e.target.checked})} />

@@ -134,7 +134,7 @@ export default function IntegrationsPage() {
 
   const comprasParaExportar = useMemo(()=>{
     return (purchases||[]).filter(c=>{
-      if (rangeDesde && c.fecha < rangeDesde) return false;
+      if (c.estado === "Pendiente" || (rangeDesde && c.fecha < rangeDesde)) return false;
       if (rangeHasta && c.fecha > rangeHasta) return false;
       return true;
     });

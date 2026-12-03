@@ -23,6 +23,7 @@ import WarrantyPage from "./pages/WarrantyPage.jsx";
 import QuotesPage from "./pages/QuotesPage.jsx";
 import SeparadosPage from "./pages/SeparadosPage.jsx";
 import IntegrationsPage from "./pages/IntegrationsPage.jsx";
+import PQRSFPage from "./pages/PQRSFPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import "./styles.css";
 
@@ -55,6 +56,7 @@ function ProtectedLayout() {
             <Route path="/pos"                   element={<Guard perm="pos"><POS /></Guard>} />
             <Route path="/ventas"                element={<Guard perm="ventas"><SalesHistory /></Guard>} />
             <Route path="/garantias"             element={<Guard perm="garantias"><WarrantyPage /></Guard>} />
+            <Route path="/pqrsf"                 element={<Guard perm="usuarios"><PQRSFPage /></Guard>} />
             <Route path="/cotizaciones"          element={<Guard perm="cotizaciones"><QuotesPage /></Guard>} />
             <Route path="/separados"             element={<Guard perm="pos"><SeparadosPage /></Guard>} />
             <Route path="/productos/registrar"   element={<Guard perm="productos.editar"><AddProductPage /></Guard>} />

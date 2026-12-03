@@ -191,6 +191,7 @@ export default function POS() {
       cliente:clienteNombre, cedula:clienteCedula,
       telefono:clienteTelefono, direccion:clienteDireccion,
       items: cart.map(x => ({
+        pid:x.pid, vid:x.vid,
         nombre:x.nombre, medida:x.medida, color:x.colorSel,
         cant:x.cant,
         precio:x.precioEdit??x.precio,          // ← precio editado
@@ -218,7 +219,7 @@ export default function POS() {
             ...v, stock:Math.max(0, v.stock-item.cant),
             kardex:[...(v.kardex||[]), {
               id:uid(), fecha:today(), tipo:"Salida",
-              cantidad:item.cant, obs:`Venta #${saleId.slice(0,8)}`,
+              cantidad:item.cant, ventaId:saleId, obs:`Venta #${saleId.slice(0,8)}`,
             }],
           };
         }),

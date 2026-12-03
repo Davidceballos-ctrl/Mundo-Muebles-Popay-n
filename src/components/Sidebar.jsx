@@ -2,13 +2,14 @@ import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import Icon from "./Icons.jsx";
 import { useApp } from "../context/AppContext.jsx";
+import { pqrsfCaseIsOpen } from "../utils/pqrsfAgent.js";
 import { usePermissions } from "../hooks/usePermissions.js";
 import { LOW_STOCK_THRESHOLD } from "../data/initialData.js";
 
 export default function Sidebar({ open, onClose }) {
   const nav = useNavigate();
   const loc = useLocation();
-  const { products, garantias, cotizaciones, separados, logout, currentUser } = useApp();
+  const { products, garantias, cotizaciones, separados, pqrsf, logout, currentUser } = useApp();
   const { can, isAdmin, isVendedor, isBodeguero } = usePermissions(currentUser);
   const [prodOpen,   setProdOpen]   = useState(true);
   const [reportOpen, setReportOpen] = useState(false);
@@ -96,6 +97,7 @@ export default function Sidebar({ open, onClose }) {
           {(isAdmin||isBodeguero) && <Item path="/proveedores" icon="truck" label="Proveedores" />}
           {(isAdmin||isBodeguero) && <Item path="/compras"     icon="tag"   label="Compras" />}
           {(isAdmin||isVendedor)  && <Item path="/clientes"    icon="users" label="Clientes" />}
+          {isAdmin && <Item path="/pqrsf" icon="message" label="PQRSF" badge={pqrsf.filter(pqrsfCaseIsOpen).length} />}
 
           {isAdmin && <>
             <div className="sb-section" style={{ marginTop: 4 }}>Análisis</div>

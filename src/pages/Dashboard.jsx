@@ -7,6 +7,7 @@ import { LOW_STOCK_THRESHOLD } from "../data/initialData.js";
 import { usePermissions } from "../hooks/usePermissions.js";
 import Icon from "../components/Icons.jsx";
 import Logo from "../components/Logo.jsx";
+import ReorderPointCard from "../components/ReorderPointCard.jsx";
 
 function KPI({ color, icon, label, value, sub, trend, trendDir }) {
   return (
@@ -151,6 +152,8 @@ export default function Dashboard() {
           <span style={{ fontSize: ".75rem", color: "#C2410C", fontWeight: 600 }}>Ver →</span>
         </div>
       )}
+
+      <ReorderPointCard />
 
       {/* ── KPIs ── */}
       <div className="kpi-grid">

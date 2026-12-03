@@ -2,8 +2,9 @@ import { useState } from "react";
 import Modal from "./Modal.jsx";
 import Icon from "./Icons.jsx";
 import { uid, COLORS_LIST, COLOR_HEX, CATEGORIAS } from "../data/initialData.js";
+import { SafetyStockField, SupplierField } from "./ReorderFields.jsx";
 
-export default function EditProductModal({ product, onClose, onSave }) {
+export default function EditProductModal({ product, providers = [], onClose, onSave }) {
   const [d, setD] = useState(JSON.parse(JSON.stringify(product)));
 
   const upV = (i,k,v) => {
@@ -35,6 +36,7 @@ export default function EditProductModal({ product, onClose, onSave }) {
           </select>
         </div>
       </div>
+      <SupplierField providers={providers} value={d.proveedorId} onChange={proveedorId=>setD({...d,proveedorId})} />
       <div className="fg" style={{marginBottom:14}}>
         <label className="tog">
           <input type="checkbox" checked={d.activo} onChange={e=>setD({...d,activo:e.target.checked})}/>
@@ -53,6 +55,7 @@ export default function EditProductModal({ product, onClose, onSave }) {
             <button className="btn btn-ghost-danger btn-sm btn-icon" style={{marginTop:20}} onClick={()=>remV(i)} disabled={d.variantes.length===1}><Icon n="trash"/></button>
           </div>
           <div className="vr-foot">
+            <SafetyStockField value={v.stockSeguridad} onChange={value=>upV(i,"stockSeguridad",value)} />
             <div style={{fontSize:".73rem",color:"var(--out)",marginBottom:7}}>Colores disponibles:</div>
             <div className="color-opts">
               {COLORS_LIST.map(c=>(
